@@ -1,5 +1,7 @@
 # توثيق طبقة البيانات (Data Layer)
 
+> **Phase 2 Integration Notice:** This file describes the pre-merge Cubit/Bloc proposal (`lib/logic/`, `app_repositories.dart`). In the unified Phase 2 codebase, state management uses `ChangeNotifier` controllers in `lib/state/`, abstract repositories + `Mock*` implementations in `lib/data/repositories/`, 12 models in `lib/data/models/`, and 7 mock datasets in `lib/data/mock/`. See `docs/PHASE_2_DOCUMENTATION.md` for the current architecture.
+
 ## 1) الفكرة وفصل الطبقات
 
 ```
