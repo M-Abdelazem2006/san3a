@@ -56,7 +56,9 @@ class _BookingsScreenState extends State<BookingsScreen> {
                         AppSpacing.lg,
                         AppSpacing.sm,
                       ),
-                      child: Row(
+                      child: Wrap(
+                        spacing: AppSpacing.sm,
+                        runSpacing: AppSpacing.xs,
                         children: <Widget>[
                           ChoiceChip(
                             label: const Text('All'),
@@ -64,14 +66,12 @@ class _BookingsScreenState extends State<BookingsScreen> {
                             onSelected: (_) =>
                                 setState(() => _filter = _BookingFilter.all),
                           ),
-                          const SizedBox(width: AppSpacing.sm),
                           ChoiceChip(
                             label: const Text('Active'),
                             selected: _filter == _BookingFilter.active,
                             onSelected: (_) =>
                                 setState(() => _filter = _BookingFilter.active),
                           ),
-                          const SizedBox(width: AppSpacing.sm),
                           ChoiceChip(
                             label: const Text('Completed'),
                             selected: _filter == _BookingFilter.completed,
@@ -96,8 +96,12 @@ class _BookingsScreenState extends State<BookingsScreen> {
                               ),
                             )
                           : ListView.builder(
-                              padding:
-                                  const EdgeInsets.fromLTRB(16, 8, 16, 88),
+                              padding: const EdgeInsets.fromLTRB(
+                                AppSpacing.lg,
+                                AppSpacing.sm,
+                                AppSpacing.lg,
+                                AppSizes.listBottomInset,
+                              ),
                               itemCount: items.length,
                               itemBuilder: (BuildContext context, int index) {
                                 final Booking booking = items[index];
@@ -134,13 +138,13 @@ class _BookingsScreenState extends State<BookingsScreen> {
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
                                           children: <Widget>[
-                                            const SizedBox(height: 4),
+                                            const SizedBox(height: AppSpacing.xs),
                                             Text(
                                               '${booking.status} • ${booking.provider ?? 'Assigning'}',
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
                                             ),
-                                            const SizedBox(height: 8),
+                                            const SizedBox(height: AppSpacing.sm),
                                             LinearProgressIndicator(
                                               value: booking.progress,
                                               borderRadius: AppRadius.smAll,

@@ -76,7 +76,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           children: <Widget>[
             Icon(
               Icons.camera_alt_rounded,
-              size: 52,
+              size: AppSizes.avatarMd,
               color: Theme.of(ctx).colorScheme.primary,
             ),
             const SizedBox(height: AppSpacing.md),

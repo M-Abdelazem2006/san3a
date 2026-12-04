@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../core/constants/app_constants.dart';
 import '../../core/routes/app_routes.dart';
+import '../../core/widgets/app_button.dart';
 import '../../data/models/service_item.dart';
 import 'widgets/detail_widgets.dart';
 
@@ -17,19 +19,19 @@ class ServiceDetailsScreen extends StatelessWidget {
       children: <Widget>[
         Material(
           color: theme.colorScheme.primaryContainer,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: AppRadius.lgAll,
           child: SizedBox(
-            height: 150,
+            height: AppSizes.serviceHeroHeight,
             child: Icon(
               service.icon,
-              size: 72,
+              size: AppSizes.serviceHeroIcon,
               color: theme.colorScheme.onPrimaryContainer,
             ),
           ),
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: AppSpacing.lg),
         Text(service.name, style: theme.textTheme.headlineSmall),
-        const SizedBox(height: 14),
+        const SizedBox(height: AppSpacing.md),
         DetailSection(
           title: 'About this service',
           children: <Widget>[Text(service.description)],
@@ -43,7 +45,7 @@ class ServiceDetailsScreen extends StatelessWidget {
                 color: theme.colorScheme.primary,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.sm),
             const Text(
               'Illustrative estimate only. Final pricing is confirmed after inspection when required.',
             ),
@@ -58,13 +60,14 @@ class ServiceDetailsScreen extends StatelessWidget {
           ],
         ),
       ],
-      action: FilledButton(
+      action: AppButton(
+        label: 'Request service',
+        icon: Icons.send_rounded,
         onPressed: () => Navigator.pushNamed(
           context,
           AppRoutes.createRequest,
           arguments: service,
         ),
-        child: const Text('Request service'),
       ),
     );
   }
