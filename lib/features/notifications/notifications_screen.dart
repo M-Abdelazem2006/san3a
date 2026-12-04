@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/utils/feedback_helper.dart';
 import '../../core/widgets/state_view.dart';
+import '../../core/widgets/ux_states.dart';
 import '../../data/models/app_notification.dart';
 import '../../data/repositories/notifications_repository.dart';
 import '../../state/notifications_controller.dart';
@@ -117,9 +118,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   Widget _buildBody() {
     switch (_controller.status) {
       case NotificationsStatus.loading:
-        return const Center(
+        return const AppLoadingWidget(
           key: ValueKey<String>('loading'),
-          child: CircularProgressIndicator(),
+          message: 'Loading notifications...',
         );
       case NotificationsStatus.error:
         return StateView(
@@ -158,7 +159,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             AppSpacing.lg,
             AppSpacing.sm,
           ),
-          child: Row(
+          child: Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.xs,
             children: <Widget>[
               ChoiceChip(
                 label: const Text('All'),
@@ -166,7 +169,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 onSelected: (_) =>
                     _controller.setFilter(NotificationsFilter.all),
               ),
-              const SizedBox(width: AppSpacing.sm),
               ChoiceChip(
                 label: Text('Unread (${_controller.unreadCount})'),
                 selected: unreadOnly,

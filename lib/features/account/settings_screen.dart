@@ -114,7 +114,7 @@ class SettingsScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: AppSpacing.xl),
                     AccountSection(
                       title: 'Notifications',
                       children: <Widget>[
@@ -135,7 +135,7 @@ class SettingsScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: AppSpacing.xl),
                     AccountSection(
                       title: 'About',
                       children: <Widget>[
@@ -155,7 +155,7 @@ class SettingsScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: AppSpacing.xl),
                     AccountSection(
                       children: <Widget>[
                         AccountMenuTile(

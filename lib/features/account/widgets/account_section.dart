@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/app_constants.dart';
+
 class AccountSection extends StatelessWidget {
   const AccountSection({super.key, this.title, required this.children});
 
@@ -14,7 +16,12 @@ class AccountSection extends StatelessWidget {
       children: <Widget>[
         if (title != null)
           Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(4, 0, 4, 8),
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              AppSpacing.xs,
+              0,
+              AppSpacing.xs,
+              AppSpacing.sm,
+            ),
             child: Text(
               title!,
               style: theme.textTheme.labelLarge?.copyWith(
@@ -29,7 +36,11 @@ class AccountSection extends StatelessWidget {
             children: <Widget>[
               for (int i = 0; i < children.length; i++) ...<Widget>[
                 if (i > 0)
-                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  const Divider(
+                    height: 1,
+                    indent: AppSpacing.lg,
+                    endIndent: AppSpacing.lg,
+                  ),
                 children[i],
               ],
             ],

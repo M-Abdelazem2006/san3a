@@ -29,7 +29,7 @@ class ProfileScreen extends StatelessWidget {
                   padding: const EdgeInsets.all(AppSpacing.lg),
                   children: <Widget>[
                     _ProfileHeader(profile: controller.profile),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: AppSpacing.xl),
                     AccountSection(
                       title: 'My account',
                       children: <Widget>[
@@ -83,11 +83,11 @@ class _ProfileHeader extends StatelessWidget {
       margin: EdgeInsets.zero,
       color: scheme.primaryContainer,
       child: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           children: <Widget>[
             CircleAvatar(
-              radius: 44,
+              radius: AppSizes.avatarLg / 2,
               backgroundColor: scheme.primary,
               foregroundColor: scheme.onPrimary,
               child: Text(
@@ -97,7 +97,7 @@ class _ProfileHeader extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.md),
             Text(
               profile.fullName,
               textAlign: TextAlign.center,
@@ -106,16 +106,16 @@ class _ProfileHeader extends StatelessWidget {
                 fontWeight: FontWeight.w700,
               ),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpacing.xs),
             Text(
               profile.role,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: scheme.onPrimaryContainer,
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.md),
             _InfoRow(icon: Icons.phone_outlined, text: profile.phone),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpacing.xs),
             _InfoRow(icon: Icons.email_outlined, text: profile.email),
           ],
         ),
@@ -136,14 +136,16 @@ class _InfoRow extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: <Widget>[
-        Icon(icon, size: 18, color: color),
-        const SizedBox(width: 8),
+        Icon(icon, size: AppSizes.iconSm, color: color),
+        const SizedBox(width: AppSpacing.sm),
         Flexible(
           child: Text(
             text,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: color),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: color,
+            ),
           ),
         ),
       ],

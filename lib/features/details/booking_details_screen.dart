@@ -4,6 +4,7 @@ import '../../core/constants/app_constants.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/feedback_helper.dart';
+import '../../core/widgets/app_button.dart';
 import '../../data/models/booking.dart';
 import '../../state/bookings_controller.dart';
 import 'widgets/detail_widgets.dart';
@@ -63,7 +64,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                           ? Icons.star_rounded
                           : Icons.star_border_rounded,
                       color: AppColors.star,
-                      size: 32,
+                      size: AppSizes.iconLg,
                     ),
                   );
                 }),
@@ -94,16 +95,17 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     Widget? action;
     if (_booking.report != null &&
         _booking.decision == QuoteDecision.pending) {
-      action = FilledButton(
+      action = AppButton(
+        label: 'View inspection report',
+        icon: Icons.assignment_outlined,
         onPressed: _openReport,
-        child: const Text('View inspection report'),
       );
     } else if (_booking.decision == QuoteDecision.approved &&
         _booking.userRating == null) {
-      action = FilledButton.icon(
+      action = AppButton(
+        label: 'Complete & rate technician',
+        icon: Icons.star_outline,
         onPressed: _rateBooking,
-        icon: const Icon(Icons.star_outline),
-        label: const Text('Complete & rate technician'),
       );
     }
 
@@ -116,12 +118,12 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
           style: Theme.of(context).textTheme.headlineSmall,
         ),
         Text('Booking #${_booking.id}'),
-        const SizedBox(height: 10),
+        const SizedBox(height: AppSpacing.md),
         Align(
           alignment: Alignment.centerLeft,
           child: StatusChip(_booking.status),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacing.lg),
         DetailSection(
           title: 'Request information',
           children: <Widget>[
@@ -136,7 +138,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
               icon: Icons.calendar_today_outlined,
             ),
             const Divider(),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.sm),
             Text(_booking.description),
           ],
         ),

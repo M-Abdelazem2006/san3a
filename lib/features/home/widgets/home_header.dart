@@ -59,7 +59,7 @@ class HomeHeader extends StatelessWidget {
                       height: AppSizes.logoHeader,
                       fit: BoxFit.cover,
                       errorBuilder: (_, __, ___) => const CircleAvatar(
-                        radius: 22,
+                        radius: AppSizes.logoHeader / 2,
                         child: Icon(Icons.handyman),
                       ),
                     ),

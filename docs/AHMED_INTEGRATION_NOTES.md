@@ -1,5 +1,7 @@
 # Integration Notes: Additional Screens (Ahmed)
 
+> **Historical Pre-Merge Note:** These notes document the pre-merge integration into `san3a_home` (which used `lib/screens/`, `lib/routes/`, `lib/models/`, `AppDimens`). In the unified Phase 2 codebase, these screens live under `lib/features/{search,notifications,categories}/`, routes are in `lib/core/routes/`, models are in `lib/data/models/`, and spacing/sizes are in `lib/core/constants/app_constants.dart`. See `docs/PHASE_2_DOCUMENTATION.md`.
+
 Base: the Home project (`san3a_home`). Nothing was compiled or run (no Flutter SDK was
 available), so run `flutter pub get`, `flutter analyze` and `flutter test` after merging.
 

@@ -84,8 +84,8 @@ class NotificationTile extends StatelessWidget {
                         ),
                         if (unread)
                           Container(
-                            width: 8,
-                            height: 8,
+                            width: AppSpacing.sm,
+                            height: AppSpacing.sm,
                             margin: const EdgeInsets.only(left: AppSpacing.xs),
                             decoration: BoxDecoration(
                               color: colors.primary,

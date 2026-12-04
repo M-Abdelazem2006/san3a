@@ -47,12 +47,12 @@ class DetailLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           if (icon != null) ...<Widget>[
-            Icon(icon, size: 20, color: theme.colorScheme.primary),
+            Icon(icon, size: AppSizes.iconSm, color: theme.colorScheme.primary),
             const SizedBox(width: AppSpacing.sm),
           ],
           Expanded(child: Text(label, style: theme.textTheme.bodyMedium)),

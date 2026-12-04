@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/app_constants.dart';
 import '../../core/widgets/state_view.dart';
+import '../../core/widgets/ux_states.dart';
 import '../../data/models/category_selection.dart';
 import '../../data/models/home_data.dart';
 import '../../data/models/service_category.dart';
@@ -69,7 +70,9 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                   );
                 }
                 if (data == null) {
-                  return const Center(child: CircularProgressIndicator());
+                  return const AppLoadingWidget(
+                    message: 'Loading services...',
+                  );
                 }
                 return _buildGrid(data);
               },
@@ -85,7 +88,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     final TextScaler scaler = MediaQuery.textScalerOf(context);
     final double tileHeight =
         scaler.scale(AppSizes.categoryTileHeight) + AppSpacing.lg;
-    final double captionHeight = scaler.scale(AppSizes.iconSm) + 4;
+    final double captionHeight =
+        scaler.scale(AppSizes.iconSm) + AppSpacing.xs;
 
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.lg),

@@ -45,9 +45,15 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
       appBar: AppBar(
         title: Column(
           children: <Widget>[
-            Text(widget.thread.technicianName),
+            Text(
+              widget.thread.technicianName,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
             Text(
               '${widget.thread.profession} • ${widget.thread.bookingId}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: theme.textTheme.bodySmall,
             ),
           ],
@@ -85,7 +91,9 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                                 horizontal: AppSpacing.md,
                                 vertical: AppSpacing.sm,
                               ),
-                              constraints: const BoxConstraints(maxWidth: 320),
+                              constraints: const BoxConstraints(
+                                maxWidth: AppSizes.chatBubbleMaxWidth,
+                              ),
                               decoration: BoxDecoration(
                                 color: msg.senderIsMe
                                     ? theme.colorScheme.primary
