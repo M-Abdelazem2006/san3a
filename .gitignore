@@ -1,0 +1,23 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+
+# Platform generated
+android/.gradle/
+android/local.properties
+ios/Pods/
+ios/.symlinks/
+*.xcworkspace/
+!default.xcworkspace
+
+# OS
+.DS_Store
+Thumbs.db

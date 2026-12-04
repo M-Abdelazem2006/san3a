@@ -1,0 +1,183 @@
+import 'package:flutter/material.dart';
+
+import '../../data/models/booking.dart';
+import '../../data/models/category_selection.dart';
+import '../../data/models/chat_models.dart';
+import '../../data/models/service_item.dart';
+import '../../data/models/technician.dart';
+import '../../data/repositories/home_repository.dart';
+import '../../data/repositories/notifications_repository.dart';
+import '../../features/account/addresses_screen.dart';
+import '../../features/account/edit_profile_screen.dart';
+import '../../features/account/profile_screen.dart';
+import '../../features/account/saved_providers_screen.dart';
+import '../../features/account/settings_screen.dart';
+import '../../features/auth/login_screen.dart';
+import '../../features/auth/register_screen.dart';
+import '../../features/bookings/create_request_screen.dart';
+import '../../features/categories/categories_screen.dart';
+import '../../features/chat/chat_room_screen.dart';
+import '../../features/details/booking_details_screen.dart';
+import '../../features/details/inspection_report_screen.dart';
+import '../../features/details/service_details_screen.dart';
+import '../../features/details/technician_details_screen.dart';
+import '../../features/notifications/notifications_screen.dart';
+import '../../features/onboarding/onboarding_screen.dart';
+import '../../features/search/search_screen.dart';
+import '../../features/shell/main_shell.dart';
+import '../../features/splash/splash_screen.dart';
+import 'app_routes.dart';
+
+/// Unified central router connecting every screen across SAN3A.
+abstract final class AppRouter {
+  static final HomeRepository _homeRepository = const MockHomeRepository();
+  static final NotificationsRepository _notificationsRepository =
+      MockNotificationsRepository();
+
+  static Route<dynamic> onGenerateRoute(
+    RouteSettings settings, {
+    HomeRepository? homeRepository,
+    NotificationsRepository? notificationsRepository,
+  }) {
+    final HomeRepository homeRepo = homeRepository ?? _homeRepository;
+    final NotificationsRepository notifRepo =
+        notificationsRepository ?? _notificationsRepository;
+    final Object? args = settings.arguments;
+
+    switch (settings.name) {
+      case AppRoutes.splash:
+        return _fade(const SplashScreen(), settings);
+      case AppRoutes.onboarding:
+        return _fade(const OnboardingScreen(), settings);
+      case AppRoutes.login:
+        return _fade(const LoginScreen(), settings);
+      case AppRoutes.register:
+        return _slide(const RegisterScreen(), settings);
+      case AppRoutes.home:
+        return _fade(MainShell(homeRepository: homeRepo), settings);
+      case AppRoutes.search:
+        return _slide(SearchScreen(repository: homeRepo), settings);
+      case AppRoutes.notifications:
+        return _slide(NotificationsScreen(repository: notifRepo), settings);
+      case AppRoutes.categories:
+        return MaterialPageRoute<CategorySelection>(
+          settings: settings,
+          builder: (_) => CategoriesScreen(
+            repository: homeRepo,
+            selectedCategoryId: args is String ? args : null,
+          ),
+        );
+      case AppRoutes.technicianDetails:
+        if (args is Technician) {
+          return _slide(TechnicianDetailsScreen(technician: args), settings);
+        }
+        return _unavailable(settings, 'Technician');
+      case AppRoutes.serviceDetails:
+        if (args is HomeService) {
+          return _slide(ServiceDetailsScreen(service: args), settings);
+        }
+        return _unavailable(settings, 'Service');
+      case AppRoutes.createRequest:
+        HomeService? initialService;
+        String? initialProvider;
+        if (args is HomeService) {
+          initialService = args;
+        } else if (args is Map<String, Object?>) {
+          final Object? s = args['service'];
+          final Object? p = args['provider'];
+          if (s is HomeService) initialService = s;
+          if (p is String) initialProvider = p;
+        }
+        return _slide(
+          CreateRequestScreen(
+            initialService: initialService,
+            initialProvider: initialProvider,
+          ),
+          settings,
+        );
+      case AppRoutes.bookingDetails:
+        if (args is Booking) {
+          return _slide(BookingDetailsScreen(booking: args), settings);
+        }
+        return _unavailable(settings, 'Booking');
+      case AppRoutes.inspectionReport:
+        if (args is Booking) {
+          return MaterialPageRoute<QuoteDecision>(
+            settings: settings,
+            builder: (_) => InspectionReportScreen(booking: args),
+          );
+        }
+        return MaterialPageRoute<QuoteDecision>(
+          settings: settings,
+          builder: (_) => const _UnavailableScreen(label: 'Inspection Report'),
+        );
+      case AppRoutes.chatRoom:
+        if (args is ChatThread) {
+          return _slide(ChatRoomScreen(thread: args), settings);
+        }
+        return _unavailable(settings, 'Conversation');
+      case AppRoutes.profile:
+        return _slide(const ProfileScreen(), settings);
+      case AppRoutes.editProfile:
+        return _slide(const EditProfileScreen(), settings);
+      case AppRoutes.settings:
+        return _slide(const SettingsScreen(), settings);
+      case AppRoutes.savedProviders:
+        return _slide(
+          SavedProvidersScreen(homeRepository: homeRepo),
+          settings,
+        );
+      case AppRoutes.addresses:
+        return _slide(const AddressesScreen(), settings);
+      default:
+        return _fade(const SplashScreen(), settings);
+    }
+  }
+
+  static Route<dynamic> _unavailable(RouteSettings settings, String label) {
+    return _fade(_UnavailableScreen(label: label), settings);
+  }
+
+  static PageRouteBuilder<dynamic> _fade(Widget page, RouteSettings settings) {
+    return PageRouteBuilder<dynamic>(
+      settings: settings,
+      transitionDuration: const Duration(milliseconds: 300),
+      pageBuilder: (_, __, ___) => page,
+      transitionsBuilder: (_, Animation<double> animation, __, Widget child) =>
+          FadeTransition(opacity: animation, child: child),
+    );
+  }
+
+  static PageRouteBuilder<dynamic> _slide(Widget page, RouteSettings settings) {
+    return PageRouteBuilder<dynamic>(
+      settings: settings,
+      transitionDuration: const Duration(milliseconds: 280),
+      pageBuilder: (_, __, ___) => page,
+      transitionsBuilder: (_, Animation<double> animation, __, Widget child) {
+        final Animation<Offset> offset = Tween<Offset>(
+          begin: const Offset(1, 0),
+          end: Offset.zero,
+        ).animate(
+          CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+        );
+        return SlideTransition(position: offset, child: child);
+      },
+    );
+  }
+}
+
+class _UnavailableScreen extends StatelessWidget {
+  const _UnavailableScreen({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(label)),
+      body: Center(
+        child: Text('$label unavailable. Go back and select an item.'),
+      ),
+    );
+  }
+}
