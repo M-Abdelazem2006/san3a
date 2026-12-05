@@ -92,19 +92,13 @@ class _LoginScreenState extends State<LoginScreen> {
                 runSpacing: AppSpacing.xs,
                 children: <Widget>[
                   ActionChip(
-                    avatar: const Icon(
-                      Icons.person_outline,
-                      size: AppSizes.iconSm,
-                    ),
+                    avatar: const Icon(Icons.person_outline, size: 16),
                     label: const Text('Customer Demo'),
                     onPressed: () =>
                         _fillDemo('customer@san3a.app', 'Customer123'),
                   ),
                   ActionChip(
-                    avatar: const Icon(
-                      Icons.handyman_outlined,
-                      size: AppSizes.iconSm,
-                    ),
+                    avatar: const Icon(Icons.handyman_outlined, size: 16),
                     label: const Text('Provider Demo'),
                     onPressed: () =>
                         _fillDemo('provider@san3a.app', 'Provider123'),

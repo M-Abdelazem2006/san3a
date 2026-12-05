@@ -55,7 +55,7 @@ class AppEmptyWidget extends StatelessWidget {
           children: <Widget>[
             Icon(
               icon,
-              size: AppSizes.iconXl,
+              size: 72,
               color: theme.colorScheme.primary.withValues(alpha: 0.7),
             ),
             const SizedBox(height: AppSpacing.lg),
@@ -142,9 +142,7 @@ class AnimatedListItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(begin: 0.0, end: 1.0),
-      duration: Duration(
-        milliseconds: 280 + (index * 70).clamp(0, 350).toInt(),
-      ),
+      duration: Duration(milliseconds: 280 + (index * 70).clamp(0, 350)),
       curve: Curves.easeOutCubic,
       builder: (BuildContext context, double value, Widget? builtChild) {
         return Opacity(

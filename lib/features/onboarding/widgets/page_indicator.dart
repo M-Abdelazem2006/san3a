@@ -24,8 +24,8 @@ class PageIndicator extends StatelessWidget {
           duration: AppDurations.normal,
           curve: Curves.easeOut,
           margin: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-          width: active ? AppSpacing.xl : AppSpacing.sm,
-          height: AppSpacing.sm,
+          width: active ? 24 : 8,
+          height: 8,
           decoration: BoxDecoration(
             color: active ? colors.primary : colors.outline,
             borderRadius: AppRadius.pillAll,

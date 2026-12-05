@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/constants/app_constants.dart';
-
 class AccountMenuTile extends StatelessWidget {
   const AccountMenuTile({
     super.key,
@@ -25,14 +23,14 @@ class AccountMenuTile extends StatelessWidget {
     final ColorScheme scheme = Theme.of(context).colorScheme;
     return ListTile(
       leading: Container(
-        padding: const EdgeInsets.all(AppSpacing.sm),
+        padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
           color: destructive ? scheme.errorContainer : scheme.primaryContainer,
-          borderRadius: AppRadius.mdAll,
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Icon(
           icon,
-          size: AppSizes.iconMd,
+          size: 22,
           color: destructive
               ? scheme.onErrorContainer
               : scheme.onPrimaryContainer,
@@ -40,9 +38,7 @@ class AccountMenuTile extends StatelessWidget {
       ),
       title: Text(
         title,
-        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-          color: destructive ? scheme.error : null,
-        ),
+        style: TextStyle(color: destructive ? scheme.error : null),
       ),
       subtitle: subtitle == null ? null : Text(subtitle!),
       trailing:

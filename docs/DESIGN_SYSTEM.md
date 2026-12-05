@@ -1,7 +1,5 @@
 # Design System — SAN3A (صنعة)
 
-> **Phase 2 Integration Notice:** This file was authored prior to the unified Phase 2 merge. In the current codebase (`D:\San3a\san3a`), shared widgets live under `lib/core/widgets/` (not `lib/shared/widgets/`), `BookingStatusChip` is in `lib/core/widgets/app_app_bar.dart` while `StatusChip` is in `lib/features/details/widgets/detail_widgets.dart`, and `pubspec.yaml` uses Material typography without `google_fonts`. See `docs/PHASE_2_DOCUMENTATION.md` for the current structure.
-
 ## 1. نظرة عامة
 
 الـ Design System هو مجموعة قواعد وملفات كود بتضمن إن شكل التطبيق موحّد في كل الشاشات، وإن أي تعديل في اللون أو الخط أو الحجم بيتم في **مكان واحد** وينعكس على التطبيق كله.

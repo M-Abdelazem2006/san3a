@@ -1,7 +1,5 @@
 # UI/UX Polish, Responsiveness & Configuration Documentation
 
-> **Phase 2 Integration Notice:** In the unified Phase 2 repository, `assets/images/san3a_logo.png` is registered in `pubspec.yaml` via `lib/core/constants/app_assets.dart`, and the project intentionally avoids extra third-party dependencies (`flutter_svg`, `flutter_screenutil`, `flutter_launcher_icons`, `flutter_native_splash` are not in `pubspec.yaml`). Native platform folders (`android/`, `ios/`) are generated via `flutter create . --project-name san3a` when a Flutter SDK is available.
-
 ## 1. `pubspec.yaml` Configuration & Asset Management
 To ensure a clean, scalable, and error-free project structure for the **SAN3A (HIRAFY)** mobile application, all static resources and UI packages were centrally configured in `pubspec.yaml`:
 * **Directory Organization:** Assets were categorized into dedicated subdirectories (`assets/images/`, `assets/icons/`, and `assets/onboarding/`) and registered at the directory level to avoid manual path-entry errors.

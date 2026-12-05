@@ -56,16 +56,6 @@ abstract final class AppSizes {
   static const double offerHeight = 92;
   static const double maxContentWidth = 720;
   static const double maxFormWidth = 480;
-
-  /// Service-details hero block.
-  static const double serviceHeroHeight = 150;
-  static const double serviceHeroIcon = 72;
-
-  /// Maximum width of a chat bubble before it wraps.
-  static const double chatBubbleMaxWidth = 320;
-
-  /// Bottom inset so lists clear the floating action button.
-  static const double listBottomInset = 88;
 }
 
 /// Standard animation durations.

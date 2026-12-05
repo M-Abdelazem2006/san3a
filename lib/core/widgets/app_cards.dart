@@ -139,8 +139,8 @@ class ProviderCard extends StatelessWidget {
                 bottom: 0,
                 end: 0,
                 child: Container(
-                  width: AppSpacing.md,
-                  height: AppSpacing.md,
+                  width: 14,
+                  height: 14,
                   decoration: BoxDecoration(
                     color: isOnline
                         ? AppColors.success

@@ -4,7 +4,6 @@ import '../../core/constants/app_constants.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/feedback_helper.dart';
-import '../../core/widgets/app_cards.dart';
 import '../../data/models/account_models.dart';
 import '../../data/models/chat_models.dart';
 import '../../data/models/service_item.dart';
@@ -51,30 +50,19 @@ class TechnicianDetailsScreen extends StatelessWidget {
     Navigator.pushNamed(context, AppRoutes.chatRoom, arguments: thread);
   }
 
-  /// The catalog service that matches this technician's trade.
-  HomeService get _service {
-    return BookingsController.instance.services.firstWhere(
+  void _requestInspection(BuildContext context) {
+    final HomeService matchedService =
+        BookingsController.instance.services.firstWhere(
       (HomeService s) => s.categoryId == technician.categoryId,
       orElse: () => BookingsController.instance.services.first,
     );
-  }
-
-  void _requestInspection(BuildContext context) {
     Navigator.pushNamed(
       context,
       AppRoutes.createRequest,
       arguments: <String, Object?>{
-        'service': _service,
+        'service': matchedService,
         'provider': technician.name,
       },
-    );
-  }
-
-  void _openServiceDetails(BuildContext context) {
-    Navigator.pushNamed(
-      context,
-      AppRoutes.serviceDetails,
-      arguments: _service,
     );
   }
 
@@ -133,7 +121,7 @@ class TechnicianDetailsScreen extends StatelessWidget {
                       const Icon(
                         Icons.verified,
                         color: AppColors.info,
-                        size: AppSizes.iconMd,
+                        size: 22,
                       ),
                     ],
                   ],
@@ -175,32 +163,6 @@ class TechnicianDetailsScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                AppCard(
-                  onTap: () => _openServiceDetails(context),
-                  child: Row(
-                    children: <Widget>[
-                      Icon(_service.icon, color: theme.colorScheme.primary),
-                      const SizedBox(width: AppSpacing.md),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            Text(
-                              _service.name,
-                              style: theme.textTheme.titleMedium,
-                            ),
-                            Text(
-                              'Estimated ${_service.estimate}',
-                              style: theme.textTheme.bodySmall,
-                            ),
-                          ],
-                        ),
-                      ),
-                      const Icon(Icons.chevron_right),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.md),
                 Row(
                   children: <Widget>[
                     Expanded(

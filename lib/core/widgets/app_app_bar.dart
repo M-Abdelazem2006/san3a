@@ -58,10 +58,7 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
           ? Padding(
               padding: const EdgeInsetsDirectional.only(start: AppSpacing.sm),
               child: IconButton(
-                icon: const Icon(
-                  Icons.arrow_back_ios_new_rounded,
-                  size: AppSizes.iconSm,
-                ),
+                icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
                 style: IconButton.styleFrom(
                   backgroundColor: transparent
                       ? context.colors.surface.withValues(alpha: 0.6)

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../data/models/account_models.dart';
 
@@ -26,11 +25,11 @@ class SavedProviderCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
+          padding: const EdgeInsets.all(12),
           child: Row(
             children: <Widget>[
               CircleAvatar(
-                radius: AppSizes.avatarMd / 2,
+                radius: 28,
                 backgroundColor: scheme.secondaryContainer,
                 foregroundColor: scheme.onSecondaryContainer,
                 child: Text(
@@ -38,7 +37,7 @@ class SavedProviderCard extends StatelessWidget {
                   style: theme.textTheme.titleLarge,
                 ),
               ),
-              const SizedBox(width: AppSpacing.md),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,10 +58,10 @@ class SavedProviderCard extends StatelessWidget {
                         color: scheme.onSurfaceVariant,
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.sm),
+                    const SizedBox(height: 6),
                     Wrap(
-                      spacing: AppSpacing.md,
-                      runSpacing: AppSpacing.xs,
+                      spacing: 12,
+                      runSpacing: 4,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: <Widget>[
                         Row(
@@ -70,10 +69,10 @@ class SavedProviderCard extends StatelessWidget {
                           children: <Widget>[
                             const Icon(
                               Icons.star_rounded,
-                              size: AppSizes.iconSm,
+                              size: 18,
                               color: AppColors.star,
                             ),
-                            const SizedBox(width: AppSpacing.xs),
+                            const SizedBox(width: 2),
                             Text(provider.rating.toStringAsFixed(1)),
                           ],
                         ),
@@ -106,15 +105,12 @@ class _AvailabilityBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final ColorScheme scheme = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.xs / 2,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
         color: isAvailable
             ? scheme.primaryContainer
             : scheme.surfaceContainerHighest,
-        borderRadius: AppRadius.pillAll,
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
         isAvailable ? 'Available' : 'Busy',

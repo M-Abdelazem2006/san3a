@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/app_constants.dart';
 import '../../core/utils/feedback_helper.dart';
-import '../../core/widgets/app_button.dart';
-import '../../core/widgets/app_text_field.dart';
 import '../../state/account_controller.dart';
 
 class EditProfileScreen extends StatefulWidget {
@@ -92,41 +90,40 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    AppTextField(
+                    TextFormField(
                       controller: _firstName,
-                      label: 'First name',
                       textInputAction: TextInputAction.next,
+                      decoration: const InputDecoration(labelText: 'First name'),
                       validator: (String? v) => _required(v, 'First name'),
                     ),
-                    const SizedBox(height: AppSpacing.lg),
-                    AppTextField(
+                    const SizedBox(height: 16),
+                    TextFormField(
                       controller: _lastName,
-                      label: 'Last name',
                       textInputAction: TextInputAction.next,
+                      decoration: const InputDecoration(labelText: 'Last name'),
                       validator: (String? v) => _required(v, 'Last name'),
                     ),
-                    const SizedBox(height: AppSpacing.lg),
-                    AppTextField(
+                    const SizedBox(height: 16),
+                    TextFormField(
                       controller: _phone,
-                      label: 'Phone',
                       keyboardType: TextInputType.phone,
                       textInputAction: TextInputAction.next,
+                      decoration: const InputDecoration(labelText: 'Phone'),
                       validator: _validatePhone,
                     ),
-                    const SizedBox(height: AppSpacing.lg),
-                    AppTextField(
+                    const SizedBox(height: 16),
+                    TextFormField(
                       controller: _email,
-                      label: 'Email',
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.done,
+                      decoration: const InputDecoration(labelText: 'Email'),
                       validator: _validateEmail,
                       onFieldSubmitted: (_) => _save(),
                     ),
-                    const SizedBox(height: AppSpacing.xl),
-                    AppButton(
-                      label: 'Save changes',
-                      icon: Icons.check_rounded,
+                    const SizedBox(height: 24),
+                    FilledButton(
                       onPressed: _save,
+                      child: const Text('Save changes'),
                     ),
                   ],
                 ),

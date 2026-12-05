@@ -77,9 +77,7 @@ class ChatListScreen extends StatelessWidget {
                             ],
                           ),
                           subtitle: Padding(
-                            padding: const EdgeInsets.only(
-                              top: AppSpacing.xs,
-                            ),
+                            padding: const EdgeInsets.only(top: 4),
                             child: Text(
                               thread.lastMessage,
                               maxLines: 1,

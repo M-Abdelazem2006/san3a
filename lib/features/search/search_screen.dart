@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/widgets/state_view.dart';
-import '../../core/widgets/ux_states.dart';
 import '../../data/models/service_category.dart';
 import '../../data/models/technician.dart';
 import '../../data/repositories/home_repository.dart';
@@ -64,9 +63,8 @@ class _SearchScreenState extends State<SearchScreen> {
             child: ListenableBuilder(
               listenable: _controller,
               builder: (BuildContext context, _) => switch (_controller.status) {
-                SearchStatus.loading => const AppLoadingWidget(
-                    message: 'Loading technicians...',
-                  ),
+                SearchStatus.loading =>
+                  const Center(child: CircularProgressIndicator()),
                 SearchStatus.error => StateView(
                     icon: Icons.cloud_off,
                     title: 'Something went wrong',
@@ -192,8 +190,7 @@ class _CategoryChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: MediaQuery.textScalerOf(context).scale(AppSizes.iconLg) +
-          AppSpacing.lg,
+      height: MediaQuery.textScalerOf(context).scale(AppSizes.iconLg) + 16,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),

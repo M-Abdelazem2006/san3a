@@ -76,8 +76,7 @@ class SavedProvidersScreen extends StatelessWidget {
                 return ListView.separated(
                   padding: const EdgeInsets.all(AppSpacing.lg),
                   itemCount: providers.length,
-                  separatorBuilder: (_, __) =>
-                      const SizedBox(height: AppSpacing.md),
+                  separatorBuilder: (_, __) => const SizedBox(height: 12),
                   itemBuilder: (BuildContext context, int index) {
                     final SavedProvider provider = providers[index];
                     return SavedProviderCard(

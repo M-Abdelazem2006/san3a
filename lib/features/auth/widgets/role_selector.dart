@@ -90,7 +90,7 @@ class _RoleCard extends StatelessWidget {
                     isSelected
                         ? Icons.radio_button_checked_rounded
                         : Icons.radio_button_off_rounded,
-                    size: AppSizes.iconSm,
+                    size: 20,
                     color: isSelected ? colors.primary : colors.outline,
                   ),
                 ],

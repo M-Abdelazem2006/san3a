@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_constants.dart';
-import '../../core/widgets/app_button.dart';
-import '../../core/widgets/app_text_field.dart';
 import '../../core/widgets/ux_states.dart';
 import '../../data/models/account_models.dart';
 import '../../state/account_controller.dart';
@@ -58,15 +56,9 @@ class AddressesScreen extends StatelessWidget {
                   );
                 }
                 return ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.lg,
-                    AppSpacing.lg,
-                    AppSpacing.lg,
-                    AppSizes.listBottomInset,
-                  ),
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
                   itemCount: addresses.length,
-                  separatorBuilder: (_, __) =>
-                      const SizedBox(height: AppSpacing.md),
+                  separatorBuilder: (_, __) => const SizedBox(height: 12),
                   itemBuilder: (BuildContext context, int index) {
                     final SavedAddress a = addresses[index];
                     return Card(
@@ -137,12 +129,7 @@ class _AddAddressSheetState extends State<_AddAddressSheet> {
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
       child: SingleChildScrollView(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          AppSpacing.lg,
-          0,
-          AppSpacing.lg,
-          AppSpacing.lg,
-        ),
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
         child: Form(
           key: _formKey,
           child: Column(
@@ -153,7 +140,7 @@ class _AddAddressSheetState extends State<_AddAddressSheet> {
                 'New address',
                 style: Theme.of(context).textTheme.titleLarge,
               ),
-              const SizedBox(height: AppSpacing.lg),
+              const SizedBox(height: 16),
               SegmentedButton<String>(
                 segments: const <ButtonSegment<String>>[
                   ButtonSegment<String>(value: 'Home', label: Text('Home')),
@@ -164,33 +151,33 @@ class _AddAddressSheetState extends State<_AddAddressSheet> {
                 onSelectionChanged: (Set<String> s) =>
                     setState(() => _label = s.first),
               ),
-              const SizedBox(height: AppSpacing.lg),
-              AppTextField(
+              const SizedBox(height: 16),
+              TextFormField(
                 controller: _line,
-                label: 'Address',
                 textInputAction: TextInputAction.next,
+                decoration: const InputDecoration(labelText: 'Address'),
                 validator: _required,
               ),
-              const SizedBox(height: AppSpacing.md),
-              AppTextField(
+              const SizedBox(height: 12),
+              TextFormField(
                 controller: _area,
-                label: 'Area / neighborhood',
                 textInputAction: TextInputAction.next,
+                decoration:
+                    const InputDecoration(labelText: 'Area / neighborhood'),
                 validator: _required,
               ),
-              const SizedBox(height: AppSpacing.md),
-              AppTextField(
+              const SizedBox(height: 12),
+              TextFormField(
                 controller: _city,
-                label: 'City',
                 textInputAction: TextInputAction.done,
+                decoration: const InputDecoration(labelText: 'City'),
                 validator: _required,
                 onFieldSubmitted: (_) => _save(),
               ),
-              const SizedBox(height: AppSpacing.xl),
-              AppButton(
-                label: 'Save address',
-                icon: Icons.save_outlined,
+              const SizedBox(height: 20),
+              FilledButton(
                 onPressed: _save,
+                child: const Text('Save address'),
               ),
             ],
           ),

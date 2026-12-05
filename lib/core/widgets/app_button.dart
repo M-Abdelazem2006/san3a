@@ -101,8 +101,8 @@ class AppButton extends StatelessWidget {
   Widget _content(Color fg) {
     if (isLoading) {
       return SizedBox(
-        height: AppSizes.iconMd,
-        width: AppSizes.iconMd,
+        height: 22,
+        width: 22,
         child: CircularProgressIndicator(strokeWidth: 2.4, color: fg),
       );
     }

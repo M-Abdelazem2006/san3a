@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_constants.dart';
 import '../../core/utils/feedback_helper.dart';
-import '../../core/widgets/app_button.dart';
 import '../../data/models/booking.dart';
 import 'widgets/detail_widgets.dart';
 
@@ -47,17 +45,14 @@ class InspectionReportScreen extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                AppButton(
-                  label: 'Approve price',
-                  icon: Icons.check_rounded,
+                FilledButton(
                   onPressed: () => _confirm(context, QuoteDecision.approved),
+                  child: const Text('Approve price'),
                 ),
-                const SizedBox(height: AppSpacing.sm),
-                AppButton(
-                  label: 'Decline price',
-                  icon: Icons.close_rounded,
-                  variant: AppButtonVariant.outlined,
+                const SizedBox(height: 8),
+                OutlinedButton(
                   onPressed: () => _confirm(context, QuoteDecision.declined),
+                  child: const Text('Decline price'),
                 ),
               ],
             ),
@@ -67,12 +62,12 @@ class InspectionReportScreen extends StatelessWidget {
           style: Theme.of(context).textTheme.headlineSmall,
         ),
         Text('Booking #${booking.id}'),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: 10),
         Align(
           alignment: Alignment.centerLeft,
           child: StatusChip(booking.status),
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: 16),
         DetailSection(
           title: 'Findings',
           children: <Widget>[Text(report.findings)],
